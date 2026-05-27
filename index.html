@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAVIEL — Web3 Creator · Casino Streamer · Community Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --white: #ffffff;
+  --blue-core: #0ea5e9;
+  --blue-light: #38bdf8;
+  --blue-deep: #0369a1;
+  --blue-glow: rgba(14,165,233,0.35);
+  --yellow: #f0c040;
+  --yellow-glow: rgba(240,192,64,0.35);
+  --yellow-soft: #fde68a;
+  --bg-primary: #060810;
+  --bg-secondary: #0a0e1a;
+  --bg-card: rgba(10,14,26,0.7);
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-border-bright: rgba(14,165,233,0.3);
+  --text-primary: #f0f4ff;
+  --text-secondary: rgba(240,244,255,0.6);
+  --text-muted: rgba(240,244,255,0.35);
+  --nav-height: 72px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-blue: 0 0 40px rgba(14,165,233,0.2);
+  --shadow-yellow: 0 0 40px rgba(240,192,64,0.2);
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="light"] {
+  --bg-primary: #f0f4ff;
+  --bg-secondary: #e2e8f8;
+  --bg-card: rgba(255,255,255,0.8);
+  --glass: rgba(255,255,255,0.7);
+  --glass-border: rgba(14,165,233,0.15);
+  --text-primary: #0c1529;
+  --text-secondary: rgba(12,21,41,0.65);
+  --text-muted: rgba(12,21,41,0.4);
+}
+
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg-primary);color:var(--text-primary);overflow-x:hidden;cursor:default;transition:background 0.4s,color 0.4s}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+ul{list-style:none}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg-primary)}
+::-webkit-scrollbar-thumb{background:var(--blue-core);border-radius:2px}
+
+/* ===== BACKGROUND CANVAS ===== */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg-gradient-orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(14,165,233,0.12),transparent 70%);top:-100px;left:-100px;animation:orbFloat1 18s ease-in-out infinite}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(240,192,64,0.08),transparent 70%);bottom:-50px;right:-100px;animation:orbFloat2 22s ease-in-out infinite}
+.orb3{width:400px;height:400px;background:radial-gradient(circle,rgba(14,165,233,0.07),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:orbFloat3 15s ease-in-out infinite}
+@keyframes orbFloat1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+@keyframes orbFloat2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-60px)}}
+@keyframes orbFloat3{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-45%,-55%)}}
+
+/* ===== PARTICLES ===== */
+.particle{position:fixed;border-radius:50%;pointer-events:none;z-index:0;opacity:0;animation:particleFade linear infinite}
+@keyframes particleFade{0%{opacity:0;transform:translateY(0) scale(1)}10%{opacity:0.6}90%{opacity:0.2}100%{opacity:0;transform:translateY(-120vh) scale(0.3)}}
+
+/* ===== SECTION BASE ===== */
+section{position:relative;z-index:2}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--blue-core);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.section-label::before{content:'';display:inline-block;width:24px;height:1px;background:var(--blue-core)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,72px);line-height:1;letter-spacing:0.04em;color:var(--text-primary)}
+.section-title span{color:var(--blue-core)}
+.section-subtitle{color:var(--text-secondary);font-size:16px;line-height:1.7;max-width:560px;margin-top:12px}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.4,0,0.2,1),transform 0.7s cubic-bezier(0.4,0,0.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ===== NAVIGATION ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-height);transition:var(--transition)}
+nav.scrolled{background:rgba(6,8,16,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);box-shadow:0 4px 30px rgba(0,0,0,0.3)}
+[data-theme="light"] nav.scrolled{background:rgba(240,244,255,0.85)}
+.nav-inner{max-width:1240px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.1em;background:linear-gradient(135deg,var(--white),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{font-size:13px;font-weight:500;letter-spacing:0.04em;padding:8px 14px;border-radius:var(--radius-sm);color:var(--text-secondary);transition:var(--transition);position:relative}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:var(--glass)}
+.nav-links a.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;background:var(--blue-core);border-radius:50%;box-shadow:0 0 6px var(--blue-core)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.theme-toggle{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--glass);border:1px solid var(--glass-border);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:var(--transition)}
+.theme-toggle:hover{color:var(--yellow);border-color:var(--yellow);box-shadow:0 0 16px var(--yellow-glow)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text-primary);transition:var(--transition);border-radius:2px}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:rgba(6,8,16,0.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:0.08em;color:var(--text-secondary);transition:var(--transition)}
+.mobile-menu a:hover{color:var(--white);text-shadow:0 0 20px var(--blue-glow)}
+
+/* ===== HERO ===== */
+#home{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hero-banner{position:absolute;inset:0;z-index:0}
+.hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.hero-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,8,16,0.92) 0%,rgba(6,8,16,0.7) 50%,rgba(6,8,16,0.88) 100%)}
+.hero-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,var(--bg-primary) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:80px;padding-top:calc(var(--nav-height) + 60px)}
+.hero-content .container{display:flex;flex-direction:column;gap:0}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:var(--blue-core);display:flex;align-items:center;gap:10px;opacity:0;animation:fadeInUp 0.8s 0.3s forwards}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:linear-gradient(90deg,var(--blue-core),transparent)}
+.hero-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,14vw,180px);line-height:0.9;letter-spacing:0.04em;margin-top:8px;opacity:0;animation:fadeInUp 0.8s 0.5s forwards}
+.hero-headline .name-glow{background:linear-gradient(135deg,var(--white) 0%,var(--blue-light) 50%,var(--white) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 40px rgba(14,165,233,0.4))}
+.hero-sub{font-size:clamp(13px,2vw,17px);font-weight:400;color:var(--text-secondary);letter-spacing:0.05em;margin-top:16px;opacity:0;animation:fadeInUp 0.8s 0.7s forwards}
+.hero-sub span{color:var(--yellow);font-weight:500}
+.hero-desc{max-width:520px;line-height:1.7;color:var(--text-secondary);font-size:15px;margin-top:16px;opacity:0;animation:fadeInUp 0.8s 0.9s forwards}
+.hero-stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:40px;opacity:0;animation:fadeInUp 0.8s 1.1s forwards}
+.stat-item{display:flex;flex-direction:column;gap:2px}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.05em;color:var(--white);line-height:1}
+.stat-num span{color:var(--blue-core)}
+.stat-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.stat-icon{font-size:10px;color:var(--blue-core);margin-right:4px}
+.hero-divider{width:1px;height:40px;background:var(--glass-border);align-self:center}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;opacity:0;animation:fadeInUp 0.8s 1.3s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:var(--radius-sm);background:var(--blue-core);color:var(--white);font-weight:600;font-size:14px;letter-spacing:0.05em;transition:var(--transition);border:none;cursor:pointer;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);opacity:0;transition:var(--transition)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--blue-glow)}
+.btn-primary:hover::before{opacity:1}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:var(--radius-sm);background:transparent;color:var(--text-primary);font-weight:500;font-size:14px;letter-spacing:0.05em;transition:var(--transition);border:1px solid var(--glass-border);cursor:pointer;backdrop-filter:blur(8px)}
+.btn-secondary:hover{border-color:var(--blue-core);color:var(--blue-light);box-shadow:0 0 20px var(--blue-glow);transform:translateY(-2px)}
+.btn-yellow{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:var(--radius-sm);background:var(--yellow);color:#0c1529;font-weight:700;font-size:14px;letter-spacing:0.05em;transition:var(--transition);border:none;cursor:pointer}
+.btn-yellow:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--yellow-glow)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== PROFILE IMAGE ===== */
+.profile-float{position:absolute;right:80px;bottom:-60px;z-index:3;animation:profileBob 4s ease-in-out infinite}
+.profile-float-inner{position:relative;width:200px;height:200px}
+.profile-ring-outer{position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,var(--blue-core),var(--yellow),var(--blue-light),var(--blue-core));animation:ringRotate 3s linear infinite;opacity:0.8}
+.profile-ring-inner{position:absolute;inset:-5px;border-radius:50%;background:var(--bg-primary)}
+.profile-ring-glow{position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,var(--blue-glow),transparent 70%);animation:glowPulse 2.5s ease-in-out infinite}
+.profile-img{width:200px;height:200px;border-radius:50%;object-fit:cover;position:relative;z-index:2;border:3px solid var(--bg-primary)}
+@keyframes profileBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes ringRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes glowPulse{0%,100%{opacity:0.5;transform:scale(1)}50%{opacity:0.9;transform:scale(1.05)}}
+
+/* ===== ABOUT ===== */
+#about{padding:140px 0 100px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:60px}
+.about-text p{color:var(--text-secondary);line-height:1.8;font-size:15px;margin-bottom:16px}
+.about-text p:first-child{font-size:17px;color:var(--text-primary);font-weight:500}
+.affiliations{margin-top:40px}
+.affiliations-title{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px}
+.badge-grid{display:flex;flex-wrap:wrap;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:40px;background:var(--glass);border:1px solid var(--glass-border);font-size:13px;font-weight:500;letter-spacing:0.04em;color:var(--text-secondary);transition:var(--transition);cursor:default}
+.badge:hover{border-color:var(--blue-core);color:var(--blue-light);box-shadow:0 0 16px var(--blue-glow),inset 0 0 16px rgba(14,165,233,0.05)}
+.badge i{color:var(--blue-core);font-size:11px}
+.about-visual{display:flex;flex-direction:column;gap:20px}
+.about-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:28px;backdrop-filter:blur(12px);transition:var(--transition)}
+.about-card:hover{border-color:var(--glass-border-bright);box-shadow:var(--shadow-blue);transform:translateY(-4px)}
+.about-card-icon{width:44px;height:44px;border-radius:var(--radius-sm);background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);display:flex;align-items:center;justify-content:center;color:var(--blue-core);font-size:18px;margin-bottom:14px}
+.about-card h4{font-size:15px;font-weight:600;margin-bottom:6px}
+.about-card p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+
+/* ===== EXPERTISE ===== */
+#expertise{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(14,165,233,0.03),transparent)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:60px}
+.skill-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:24px 20px;backdrop-filter:blur(12px);transition:var(--transition);cursor:default;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,165,233,0.05),transparent);opacity:0;transition:var(--transition)}
+.skill-card:hover{border-color:var(--blue-core);transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.3),0 0 30px var(--blue-glow)}
+.skill-card:hover::before{opacity:1}
+.skill-icon{width:48px;height:48px;border-radius:var(--radius-sm);background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.15);display:flex;align-items:center;justify-content:center;color:var(--blue-core);font-size:20px;margin-bottom:16px;transition:var(--transition)}
+.skill-card:hover .skill-icon{background:rgba(14,165,233,0.2);box-shadow:0 0 20px var(--blue-glow)}
+.skill-name{font-weight:600;font-size:14px;letter-spacing:0.03em;color:var(--text-primary)}
+.skill-desc{font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5}
+
+/* ===== PROJECTS ===== */
+#projects{padding:100px 0}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:60px}
+.project-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);backdrop-filter:blur(12px);display:flex;flex-direction:column}
+.project-card:hover{border-color:var(--glass-border-bright);transform:translateY(-8px);box-shadow:0 32px 64px rgba(0,0,0,0.4),var(--shadow-blue)}
+.project-img{height:180px;overflow:hidden;position:relative;background:linear-gradient(135deg,rgba(14,165,233,0.1),rgba(240,192,64,0.05))}
+.project-img-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.project-img-icon{font-size:48px;color:rgba(14,165,233,0.3);transition:var(--transition)}
+.project-card:hover .project-img-icon{color:rgba(14,165,233,0.6);transform:scale(1.1)}
+.project-img-lines{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(14,165,233,0.03) 8px,rgba(14,165,233,0.03) 9px)}
+.project-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.project-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:40px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;color:var(--blue-core);text-transform:uppercase;margin-bottom:12px;width:fit-content}
+.project-title{font-size:18px;font-weight:700;letter-spacing:0.02em;margin-bottom:10px;color:var(--text-primary)}
+.project-desc{font-size:13px;color:var(--text-secondary);line-height:1.7;flex:1;margin-bottom:20px}
+.project-action{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--blue-core);letter-spacing:0.04em;transition:var(--transition)}
+.project-action:hover{gap:10px;color:var(--blue-light)}
+
+/* ===== EXPERIENCE ===== */
+#experience{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(14,165,233,0.02),transparent)}
+.timeline{margin-top:60px;position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--blue-core),var(--yellow),transparent)}
+.timeline-item{position:relative;padding-bottom:60px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-dot{position:absolute;left:-48px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--blue-core);border:3px solid var(--bg-primary);box-shadow:0 0 12px var(--blue-core);transition:var(--transition)}
+.timeline-item:nth-child(even) .timeline-dot{background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
+.timeline-date{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--blue-core);text-transform:uppercase;margin-bottom:8px}
+.timeline-item:nth-child(even) .timeline-date{color:var(--yellow)}
+.timeline-title{font-size:20px;font-weight:700;margin-bottom:8px;color:var(--text-primary)}
+.timeline-desc{font-size:14px;color:var(--text-secondary);line-height:1.7;max-width:600px}
+
+/* ===== SERVICES ===== */
+#services{padding:100px 0}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:60px}
+.service-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:32px;backdrop-filter:blur(12px);transition:var(--transition);position:relative;overflow:hidden;cursor:default}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue-core),transparent);opacity:0;transition:var(--transition)}
+.service-card:hover{border-color:var(--glass-border-bright);transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,0.3),0 0 24px var(--blue-glow)}
+.service-card:hover::after{opacity:1}
+.service-icon{width:56px;height:56px;border-radius:var(--radius-md);background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--blue-core);margin-bottom:20px;transition:var(--transition)}
+.service-card:hover .service-icon{background:rgba(14,165,233,0.18);box-shadow:0 0 24px var(--blue-glow);transform:scale(1.08)}
+.service-title{font-size:17px;font-weight:700;margin-bottom:10px;color:var(--text-primary)}
+.service-desc{font-size:13px;color:var(--text-secondary);line-height:1.7}
+
+/* ===== TESTIMONIALS ===== */
+#testimonials{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(240,192,64,0.02),transparent)}
+.testimonial-note{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:40px;background:rgba(240,192,64,0.08);border:1px solid rgba(240,192,64,0.2);font-size:12px;color:var(--yellow);font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;margin-bottom:40px}
+.testimonial-slider{position:relative;overflow:hidden;margin-top:20px}
+.testimonial-track{display:flex;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1)}
+.testimonial-card{min-width:100%;padding:0 8px}
+.testimonial-inner{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:48px;backdrop-filter:blur(12px);position:relative}
+.testimonial-inner::before{content:'\201C';position:absolute;top:24px;left:36px;font-family:'Bebas Neue',sans-serif;font-size:80px;color:var(--blue-core);opacity:0.2;line-height:1}
+.testimonial-stars{display:flex;gap:4px;color:var(--yellow);font-size:14px;margin-bottom:20px}
+.testimonial-text{font-size:17px;color:var(--text-primary);line-height:1.8;font-style:italic;font-weight:300;margin-bottom:28px;max-width:680px}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.author-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue-core),var(--blue-deep));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:var(--white)}
+.author-name{font-weight:700;font-size:15px;color:var(--text-primary)}
+.author-role{font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.slider-controls{display:flex;align-items:center;gap:16px;margin-top:32px}
+.slider-btn{width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:var(--transition)}
+.slider-btn:hover{border-color:var(--blue-core);color:var(--white);box-shadow:0 0 16px var(--blue-glow)}
+.slider-dots{display:flex;gap:8px}
+.dot{width:6px;height:6px;border-radius:3px;background:var(--glass-border);cursor:pointer;transition:var(--transition)}
+.dot.active{width:24px;background:var(--blue-core)}
+
+/* ===== SOCIAL HUB ===== */
+#socials{padding:100px 0}
+.socials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:60px}
+.social-card{display:block;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:40px 32px;backdrop-filter:blur(16px);transition:var(--transition);position:relative;overflow:hidden;text-align:center;cursor:pointer}
+.social-card::before{content:'';position:absolute;inset:0;opacity:0;transition:var(--transition)}
+.social-card.x-card::before{background:radial-gradient(circle at center,rgba(29,155,240,0.08),transparent 70%)}
+.social-card.kick-card::before{background:radial-gradient(circle at center,rgba(83,252,26,0.06),transparent 70%)}
+.social-card.ourbit-card::before{background:radial-gradient(circle at center,rgba(240,192,64,0.06),transparent 70%)}
+.social-card:hover::before{opacity:1}
+.social-card.x-card:hover{border-color:rgba(29,155,240,0.5);box-shadow:0 0 40px rgba(29,155,240,0.2),0 24px 48px rgba(0,0,0,0.4);transform:translateY(-8px)}
+.social-card.kick-card:hover{border-color:rgba(83,252,26,0.4);box-shadow:0 0 40px rgba(83,252,26,0.15),0 24px 48px rgba(0,0,0,0.4);transform:translateY(-8px)}
+.social-card.ourbit-card:hover{border-color:rgba(240,192,64,0.4);box-shadow:0 0 40px rgba(240,192,64,0.15),0 24px 48px rgba(0,0,0,0.4);transform:translateY(-8px)}
+.social-icon-wrap{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 20px;transition:var(--transition);position:relative}
+.x-card .social-icon-wrap{background:rgba(29,155,240,0.1);border:2px solid rgba(29,155,240,0.2);color:#1d9bf0}
+.kick-card .social-icon-wrap{background:rgba(83,252,26,0.08);border:2px solid rgba(83,252,26,0.2);color:#53fc1a}
+.ourbit-card .social-icon-wrap{background:rgba(240,192,64,0.08);border:2px solid rgba(240,192,64,0.2);color:var(--yellow)}
+.social-card:hover .social-icon-wrap{transform:scale(1.1)}
+.x-card:hover .social-icon-wrap{box-shadow:0 0 30px rgba(29,155,240,0.4)}
+.kick-card:hover .social-icon-wrap{box-shadow:0 0 30px rgba(83,252,26,0.3)}
+.ourbit-card:hover .social-icon-wrap{box-shadow:0 0 30px rgba(240,192,64,0.3)}
+.social-platform{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.08em;margin-bottom:6px;color:var(--text-primary)}
+.social-handle{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-muted);letter-spacing:0.08em;margin-bottom:16px}
+.social-desc{font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:24px}
+.social-cta{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:0.06em;padding:10px 20px;border-radius:40px;transition:var(--transition)}
+.x-card .social-cta{background:rgba(29,155,240,0.1);border:1px solid rgba(29,155,240,0.25);color:#1d9bf0}
+.kick-card .social-cta{background:rgba(83,252,26,0.08);border:1px solid rgba(83,252,26,0.25);color:#53fc1a}
+.ourbit-card .social-cta{background:rgba(240,192,64,0.08);border:1px solid rgba(240,192,64,0.25);color:var(--yellow)}
+.social-card:hover .social-cta{transform:translateY(-2px)}
+.x-card:hover .social-cta{background:rgba(29,155,240,0.2);box-shadow:0 0 20px rgba(29,155,240,0.2)}
+.kick-card:hover .social-cta{background:rgba(83,252,26,0.15);box-shadow:0 0 20px rgba(83,252,26,0.15)}
+.ourbit-card:hover .social-cta{background:rgba(240,192,64,0.15);box-shadow:0 0 20px rgba(240,192,64,0.2)}
+.social-arrow{transition:var(--transition)}
+.social-card:hover .social-arrow{transform:translateX(4px)}
+
+/* ===== CONTACT ===== */
+#contact{padding:100px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;align-items:start}
+.contact-info h3{font-size:22px;font-weight:700;margin-bottom:16px;color:var(--text-primary)}
+.contact-info p{font-size:15px;color:var(--text-secondary);line-height:1.8;margin-bottom:32px}
+.contact-options{display:flex;flex-direction:column;gap:12px}
+.contact-opt{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-md);transition:var(--transition);cursor:default}
+.contact-opt:hover{border-color:var(--glass-border-bright);box-shadow:0 0 20px var(--blue-glow)}
+.contact-opt-icon{width:40px;height:40px;border-radius:var(--radius-sm);background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);display:flex;align-items:center;justify-content:center;color:var(--blue-core);font-size:16px;flex-shrink:0}
+.contact-opt-text h5{font-size:14px;font-weight:600;margin-bottom:2px}
+.contact-opt-text p{font-size:12px;color:var(--text-muted);margin:0}
+.contact-ctas{display:flex;flex-direction:column;gap:14px}
+.contact-btn-full{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:var(--radius-md);font-size:14px;font-weight:600;letter-spacing:0.04em;transition:var(--transition);cursor:pointer;text-align:center}
+.contact-btn-primary{background:var(--blue-core);color:var(--white);border:none}
+.contact-btn-primary:hover{box-shadow:0 12px 32px var(--blue-glow);transform:translateY(-2px)}
+.contact-btn-kick{background:rgba(83,252,26,0.1);color:#53fc1a;border:1px solid rgba(83,252,26,0.3)}
+.contact-btn-kick:hover{background:rgba(83,252,26,0.2);box-shadow:0 8px 24px rgba(83,252,26,0.15);transform:translateY(-2px)}
+.contact-btn-outline{background:var(--glass);color:var(--text-primary);border:1px solid var(--glass-border)}
+.contact-btn-outline:hover{border-color:var(--yellow);color:var(--yellow);box-shadow:0 8px 24px var(--yellow-glow);transform:translateY(-2px)}
+
+/* ===== FOOTER ===== */
+footer{padding:60px 0 40px;border-top:1px solid var(--glass-border);position:relative;z-index:2}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:48px}
+.footer-brand .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.08em;background:linear-gradient(135deg,var(--white),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;line-height:1}
+.footer-brand .footer-roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.footer-role-tag{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;border-radius:40px;background:var(--glass);border:1px solid var(--glass-border);color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.footer-brand p{font-size:14px;color:var(--text-muted);line-height:1.7;margin-top:16px;max-width:320px}
+.footer-col h5{font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{font-size:14px;color:var(--text-secondary);transition:var(--transition)}
+.footer-col ul li a:hover{color:var(--blue-light)}
+.footer-social-links{display:flex;flex-direction:column;gap:10px}
+.footer-social-link{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-secondary);transition:var(--transition)}
+.footer-social-link i{width:28px;height:28px;border-radius:var(--radius-sm);background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:12px;transition:var(--transition);flex-shrink:0}
+.footer-social-link:hover{color:var(--blue-light)}
+.footer-social-link:hover i{border-color:var(--blue-core);color:var(--blue-core)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:32px;border-top:1px solid var(--glass-border)}
+.footer-copy{font-size:13px;color:var(--text-muted)}
+.footer-copy span{color:var(--blue-core)}
+.back-top{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--glass);border:1px solid var(--glass-border);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:var(--transition)}
+.back-top:hover{border-color:var(--blue-core);color:var(--blue-core);box-shadow:0 0 16px var(--blue-glow)}
+
+/* ===== DIVIDER ===== */
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--glass-border),transparent);margin:0 24px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+  .profile-float{right:24px;bottom:-40px}
+  .profile-float-inner{width:160px;height:160px}
+  .profile-img{width:160px;height:160px}
+}
+@media(max-width:768px){
+  :root{--nav-height:64px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero-stats{gap:24px}
+  .hero-divider{display:none}
+  .profile-float{position:relative;right:auto;bottom:auto;margin:0 auto;display:flex;justify-content:center;margin-bottom:-60px;order:-1;animation:profileBob 4s ease-in-out infinite}
+  .hero-content .container{align-items:center;text-align:center}
+  .hero-ctas{justify-content:center}
+  .hero-stats{justify-content:center}
+  .section-subtitle{margin-left:auto;margin-right:auto}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center}
+  .timeline{padding-left:28px}
+  .timeline-dot{left:-36px}
+}
+@media(max-width:425px){
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .btn-primary,.btn-secondary,.btn-yellow{justify-content:center;text-align:center}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .socials-grid{grid-template-columns:1fr}
+}
+@media(max-width:375px){
+  .skills-grid{grid-template-columns:1fr}
+}
+@media(min-width:1440px){
+  .hero-headline{font-size:200px}
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<canvas id="bg-canvas"></canvas>
+<div class="bg-gradient-orb orb1"></div>
+<div class="bg-gradient-orb orb2"></div>
+<div class="bg-gradient-orb orb3"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">RAVIEL</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#socials">Socials</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#expertise" onclick="closeMobile()">Expertise</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#socials" onclick="closeMobile()">Socials</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-banner">
+    <img src="https://pbs.twimg.com/profile_banners/1563054300519010304/1772019043/1500x500" alt="RAVIEL Banner" loading="eager">
+  </div>
+  <div class="hero-content">
+    <div class="container">
+      <!-- Profile Float (mobile: shows above, desktop: absolute positioned) -->
+      <div class="profile-float" id="profileFloat" style="position:absolute;right:80px;bottom:-70px;z-index:3">
+        <div class="profile-float-inner">
+          <div class="profile-ring-outer"></div>
+          <div class="profile-ring-inner"></div>
+          <div class="profile-ring-glow"></div>
+          <img class="profile-img" src="https://pbs.twimg.com/profile_images/2054256199818792960/l35YgoPj_400x400.jpg" alt="RAVIEL Profile" loading="eager">
+        </div>
+      </div>
+      <div class="hero-eyebrow"><i class="fa-solid fa-circle-dot"></i> Web3 Creator &amp; Casino Streamer</div>
+      <h1 class="hero-headline"><span class="name-glow">RAVIEL</span></h1>
+      <p class="hero-sub">Web3 Creator <span>•</span> Community Builder <span>•</span> Casino Streamer <span>•</span> Giveaway Host</p>
+      <p class="hero-desc">Building communities, driving engagement, entertaining audiences, and creating opportunities across Web3 and online ecosystems.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num"><span>35</span>K+</div>
+          <div class="stat-label"><i class="fa-solid fa-users stat-icon"></i>Followers</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num"><span>202</span>K+</div>
+          <div class="stat-label"><i class="fa-solid fa-message stat-icon"></i>Posts</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num"><i class="fa-solid fa-gamepad" style="font-size:24px;color:var(--blue-core)"></i></div>
+          <div class="stat-label"><i class="fa-solid fa-circle stat-icon" style="color:#53fc1a;font-size:6px"></i>Casino Streaming</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num"><i class="fa-solid fa-chart-line" style="font-size:24px;color:var(--yellow)"></i></div>
+          <div class="stat-label"><i class="fa-solid fa-bolt stat-icon" style="color:var(--yellow)"></i>Community Growth</div>
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary"><i class="fa-solid fa-folder-open"></i> View Projects</a>
+        <a href="https://t.co/0bJ3e2eM9I" target="_blank" rel="noopener" class="btn-secondary"><i class="fa-solid fa-gamepad" style="color:#53fc1a"></i> Watch on Kick</a>
+        <a href="https://x.com/ifwraviel?s=20" target="_blank" rel="noopener" class="btn-secondary"><i class="fa-brands fa-x-twitter"></i> Follow on X</a>
+        <a href="#contact" class="btn-yellow"><i class="fa-solid fa-handshake"></i> Work With Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label reveal"><i class="fa-solid fa-user"></i> About</div>
+    <h2 class="section-title reveal">WHO IS <span>RAVIEL</span></h2>
+    <p class="section-subtitle reveal">Internet-native creator shaping the Web3 and streaming landscape.</p>
+    <div class="about-grid">
+      <div class="about-text reveal-left">
+        <p>RAVIEL is an internet-native Web3 creator, casino streamer, community engager, and giveaway host who has built one of the most active and recognisable presences in the creator economy.</p>
+        <p>With over 35K followers and more than 202K posts on X, RAVIEL's reach is both broad and deeply engaged. Since joining in August 2022, he has consistently delivered value to his community through entertaining streams, impactful giveaways, and authentic engagement campaigns.</p>
+        <p>His content spans community growth, Web3 culture, crypto networking, and casino streaming — blending entertainment with meaningful audience-building activities that help his followers gain visibility, engagement, and real opportunities in the digital economy.</p>
+        <p>RAVIEL's work is defined by authenticity, energy, and a relentless commitment to community — making him a trusted name across Web3 ecosystems, streaming platforms, and creator networks worldwide.</p>
+        <div class="affiliations">
+          <div class="affiliations-title"><i class="fa-solid fa-link"></i> &nbsp;Ecosystem Affiliations</div>
+          <div class="badge-grid">
+            <span class="badge"><i class="fa-solid fa-circle-nodes"></i> Spumpio</span>
+            <span class="badge"><i class="fa-solid fa-fire"></i> RugsDotFunX</span>
+            <span class="badge"><i class="fa-solid fa-crown"></i> Biggerz Official</span>
+            <span class="badge"><i class="fa-solid fa-chart-bar"></i> Biggerz Trends</span>
+            <span class="badge"><i class="fa-solid fa-coins"></i> Ourbit</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal-right">
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fa-solid fa-broadcast-tower"></i></div>
+          <h4>Casino Streaming</h4>
+          <p>Live casino content delivered on Kick, combining entertainment with community interaction for an immersive audience experience.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fa-solid fa-users-gear"></i></div>
+          <h4>Community Building</h4>
+          <p>Growing and nurturing engaged digital communities across X and Web3 ecosystems through authentic interaction and value creation.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fa-solid fa-gift"></i></div>
+          <h4>Giveaway Campaigns</h4>
+          <p>Hosting high-engagement giveaway events that amplify participation, grow audience reach, and create memorable community moments.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon"><i class="fa-brands fa-ethereum"></i></div>
+          <h4>Web3 Presence</h4>
+          <p>Active involvement in crypto communities, Web3 promotion, and ecosystem-wide collaborations that expand digital influence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <div class="section-label reveal"><i class="fa-solid fa-star"></i> Expertise</div>
+    <h2 class="section-title reveal">SKILLS &amp; <span>CAPABILITIES</span></h2>
+    <p class="section-subtitle reveal">The core competencies that drive RAVIEL's impact across digital platforms.</p>
+    <div class="skills-grid">
+      <div class="skill-card reveal" style="transition-delay:0.05s">
+        <div class="skill-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="skill-name">Community Growth</div>
+        <div class="skill-desc">Scaling and retaining active digital communities from the ground up.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.1s">
+        <div class="skill-icon"><i class="fa-solid fa-comment-dots"></i></div>
+        <div class="skill-name">Social Engagement</div>
+        <div class="skill-desc">Driving authentic interaction, replies, and conversations at scale.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.15s">
+        <div class="skill-icon"><i class="fa-solid fa-gift"></i></div>
+        <div class="skill-name">Giveaway Campaigns</div>
+        <div class="skill-desc">Designing and executing high-participation giveaway events.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.2s">
+        <div class="skill-icon"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="skill-name">Audience Building</div>
+        <div class="skill-desc">Attracting and converting followers into loyal community members.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.25s">
+        <div class="skill-icon"><i class="fa-solid fa-gamepad"></i></div>
+        <div class="skill-name">Casino Streaming</div>
+        <div class="skill-desc">Live entertainment streaming through Kick with community interaction.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.3s">
+        <div class="skill-icon"><i class="fa-brands fa-ethereum"></i></div>
+        <div class="skill-name">Web3 Promotion</div>
+        <div class="skill-desc">Amplifying Web3 projects, tokens, and crypto communities online.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.35s">
+        <div class="skill-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="skill-name">Community Activation</div>
+        <div class="skill-desc">Re-energising and mobilising dormant or growing communities.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.4s">
+        <div class="skill-icon"><i class="fa-solid fa-share-nodes"></i></div>
+        <div class="skill-name">Content Distribution</div>
+        <div class="skill-desc">Spreading content efficiently across platforms for maximum reach.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.45s">
+        <div class="skill-icon"><i class="fa-solid fa-handshake"></i></div>
+        <div class="skill-name">Influencer Marketing</div>
+        <div class="skill-desc">Connecting creators, brands, and communities for mutual growth.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.5s">
+        <div class="skill-icon"><i class="fa-solid fa-network-wired"></i></div>
+        <div class="skill-name">Digital Networking</div>
+        <div class="skill-desc">Building relationships with key figures across Web3 and creator spaces.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.55s">
+        <div class="skill-icon"><i class="fa-solid fa-rocket"></i></div>
+        <div class="skill-name">Campaign Amplification</div>
+        <div class="skill-desc">Boosting visibility of launches and campaigns through coordinated efforts.</div>
+      </div>
+      <div class="skill-card reveal" style="transition-delay:0.6s">
+        <div class="skill-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="skill-name">Online Brand Building</div>
+        <div class="skill-desc">Establishing and growing a recognised and trusted digital identity.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal"><i class="fa-solid fa-folder-open"></i> Projects</div>
+    <h2 class="section-title reveal">FEATURED <span>WORK</span></h2>
+    <p class="section-subtitle reveal">A selection of RAVIEL's key activities, campaigns, and community endeavours.</p>
+    <div class="projects-grid">
+      <div class="project-card reveal" style="transition-delay:0.05s">
+        <div class="project-img">
+          <div class="project-img-lines"></div>
+          <div class="project-img-overlay"><i class="fa-solid fa-gift project-img-icon"></i></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag"><i class="fa-solid fa-circle-dot"></i> Engagement</span>
+          <h3 class="project-title">Community Giveaways</h3>
+          <p class="project-desc">Hosting large-scale giveaway campaigns designed to boost exposure, drive participation, and reward active community members. RAVIEL's giveaway events are known for high engagement and genuine value distribution across his audience.</p>
+          <a class="project-action" href="https://x.com/ifwraviel?s=20" target="_blank" rel="noopener">View Activity <i class="fa-solid fa-arrow-right project-arrow"></i></a>
+        </div>
+      </div>
+      <div class="project-card reveal" style="transition-delay:0.1s">
+        <div class="project-img" style="background:linear-gradient(135deg,rgba(83,252,26,0.06),rgba(14,165,233,0.04))">
+          <div class="project-img-lines"></div>
+          <div class="project-img-overlay"><i class="fa-solid fa-gamepad project-img-icon" style="color:rgba(83,252,26,0.3)"></i></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag" style="background:rgba(83,252,26,0.08);border-color:rgba(83,252,26,0.2);color:#53fc1a"><i class="fa-solid fa-circle-dot"></i> Streaming</span>
+          <h3 class="project-title">Casino Streaming on Kick</h3>
+          <p class="project-desc">Live casino streaming via Kick, providing entertainment content to a growing audience. RAVIEL engages viewers through real-time interaction, creating an immersive and community-driven streaming experience.</p>
+          <a class="project-action" href="https://t.co/0bJ3e2eM9I" target="_blank" rel="noopener" style="color:#53fc1a">Watch Live <i class="fa-solid fa-arrow-right project-arrow"></i></a>
+        </div>
+      </div>
+      <div class="project-card reveal" style="transition-delay:0.15s">
+        <div class="project-img" style="background:linear-gradient(135deg,rgba(240,192,64,0.06),rgba(14,165,233,0.04))">
+          <div class="project-img-lines"></div>
+          <div class="project-img-overlay"><i class="fa-solid fa-users project-img-icon" style="color:rgba(240,192,64,0.3)"></i></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag" style="background:rgba(240,192,64,0.08);border-color:rgba(240,192,64,0.2);color:var(--yellow)"><i class="fa-solid fa-circle-dot"></i> Community</span>
+          <h3 class="project-title">Community Building Campaigns</h3>
+          <p class="project-desc">Long-term engagement and activation campaigns that grow, retain, and energise digital communities. RAVIEL designs participation-focused initiatives that create lasting audience connections.</p>
+          <a class="project-action" href="https://x.com/ifwraviel?s=20" target="_blank" rel="noopener" style="color:var(--yellow)">Explore <i class="fa-solid fa-arrow-right project-arrow"></i></a>
+        </div>
+      </div>
+      <div class="project-card reveal" style="transition-delay:0.2s">
+        <div class="project-img" style="background:linear-gradient(135deg,rgba(124,58,237,0.08),rgba(14,165,233,0.04))">
+          <div class="project-img-lines"></div>
+          <div class="project-img-overlay"><i class="fa-brands fa-ethereum project-img-icon" style="color:rgba(124,58,237,0.35)"></i></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag" style="background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.2);color:#a78bfa"><i class="fa-solid fa-circle-dot"></i> Web3</span>
+          <h3 class="project-title">Web3 Promotions</h3>
+          <p class="project-desc">Driving awareness and participation in crypto communities, token launches, and Web3 ecosystem projects. RAVIEL leverages his network and influence to connect audiences with emerging opportunities in the decentralised economy.</p>
+          <a class="project-action" href="https://x.com/ifwraviel?s=20" target="_blank" rel="noopener" style="color:#a78bfa">Discover <i class="fa-solid fa-arrow-right project-arrow"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label reveal"><i class="fa-solid fa-timeline"></i> Experience</div>
+    <h2 class="section-title reveal">THE <span>JOURNEY</span></h2>
+    <p class="section-subtitle reveal">RAVIEL's path from day one to building a multi-platform digital presence.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date"><i class="fa-solid fa-calendar"></i> August 2022</div>
+        <h3 class="timeline-title">X Debut — Building From Zero</h3>
+        <p class="timeline-desc">Joined X (formerly Twitter) and began constructing an online presence with a clear focus on community engagement, authentic interaction, and consistent content delivery. The foundation was laid for what would become a 35K+ follower ecosystem.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date"><i class="fa-solid fa-chart-line"></i> Community Expansion</div>
+        <h3 class="timeline-title">Rapid Audience & Network Growth</h3>
+        <p class="timeline-desc">Developed a rapidly growing audience and deep engagement network. Through consistent posting — now exceeding 202K posts — RAVIEL built an active, loyal following that participates meaningfully across all content formats.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date"><i class="fa-solid fa-gift"></i> Giveaway Campaigns</div>
+        <h3 class="timeline-title">High-Impact Engagement Events</h3>
+        <p class="timeline-desc">Launched a series of engagement-focused giveaway campaigns that dramatically boosted audience participation, exposure, and community growth. These events became a signature feature of the RAVIEL brand, celebrated for fairness and genuine value.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date"><i class="fa-solid fa-gamepad"></i> Streaming Growth</div>
+        <h3 class="timeline-title">Kick Casino Streaming Launch</h3>
+        <p class="timeline-desc">Expanded into live casino streaming via Kick, adding a new entertainment dimension to his creator profile. Streams combine real-time gameplay with community chat interaction, offering viewers an engaging and social viewing experience.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date"><i class="fa-brands fa-ethereum"></i> Web3 Involvement</div>
+        <h3 class="timeline-title">Web3 Ecosystem Integration</h3>
+        <p class="timeline-desc">Became an active participant and collaborator in Web3 creator and promotional activities, forming affiliations with Spumpio, RugsDotFunX, Biggerz Official, Biggerz Trends, and Ourbit — cementing RAVIEL's place across crypto and decentralised communities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label reveal"><i class="fa-solid fa-briefcase"></i> Services</div>
+    <h2 class="section-title reveal">WHAT I <span>OFFER</span></h2>
+    <p class="section-subtitle reveal">Premium services built on real experience, authentic reach, and proven results.</p>
+    <div class="services-grid">
+      <div class="service-card reveal" style="transition-delay:0.05s">
+        <div class="service-icon"><i class="fa-solid fa-users"></i></div>
+        <h3 class="service-title">Community Growth</h3>
+        <p class="service-desc">Strategic community building and management services designed to grow, engage, and retain digital audiences across social platforms.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-icon"><i class="fa-solid fa-comment-dots"></i></div>
+        <h3 class="service-title">Audience Engagement</h3>
+        <p class="service-desc">Authentic engagement strategies that turn passive followers into active participants and loyal community advocates.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.15s">
+        <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+        <h3 class="service-title">Campaign Promotion</h3>
+        <p class="service-desc">End-to-end promotional campaigns that amplify visibility, drive participation, and deliver measurable results for brands and projects.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-icon"><i class="fa-brands fa-ethereum"></i></div>
+        <h3 class="service-title">Web3 Awareness Campaigns</h3>
+        <p class="service-desc">Targeted Web3 promotional campaigns connecting crypto projects with engaged, relevant audiences across digital platforms.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.25s">
+        <div class="service-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h3 class="service-title">Creator Partnerships</h3>
+        <p class="service-desc">Collaborative partnerships with creators, brands, and communities built on mutual growth, audience sharing, and authentic alignment.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <div class="service-icon"><i class="fa-solid fa-eye"></i></div>
+        <h3 class="service-title">Social Visibility Boosting</h3>
+        <p class="service-desc">Increasing the organic reach and visibility of accounts, posts, and projects through strategic social activity and community leverage.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.35s">
+        <div class="service-icon"><i class="fa-solid fa-gamepad"></i></div>
+        <h3 class="service-title">Streaming Collaborations</h3>
+        <p class="service-desc">Live streaming collaboration opportunities for brands, platforms, and creators looking to reach an active and interactive audience on Kick.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-label reveal"><i class="fa-solid fa-quote-left"></i> Testimonials</div>
+    <h2 class="section-title reveal">COMMUNITY <span>FEEDBACK</span></h2>
+    <div class="testimonial-note reveal"><i class="fa-solid fa-info-circle"></i> Placeholder — Community Feedback</div>
+    <div class="testimonial-slider reveal">
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">RAVIEL's giveaway events are some of the most well-run I've seen in the space. Real engagement, real value — not just bots and empty promises. The community he's built is genuinely active and supportive.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">C</div>
+              <div>
+                <div class="author-name">Community Member</div>
+                <div class="author-role">X Community — Placeholder Quote</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">Working with RAVIEL on our Web3 campaign was a genuinely positive experience. His audience is engaged, his reach is real, and his ability to activate communities is unlike most creators in this space.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">W</div>
+              <div>
+                <div class="author-name">Web3 Project Partner</div>
+                <div class="author-role">Campaign Collaborator — Placeholder Quote</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-inner">
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">I've followed RAVIEL since early on. His casino streams are entertaining and he genuinely interacts with viewers — it never feels scripted. The energy in his streams is what keeps me coming back.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">K</div>
+              <div>
+                <div class="author-name">Kick Viewer</div>
+                <div class="author-role">Streaming Audience — Placeholder Quote</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls reveal">
+      <button class="slider-btn" id="sliderPrev"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="slider-dots" id="sliderDots">
+        <div class="dot active" data-index="0"></div>
+        <div class="dot" data-index="1"></div>
+        <div class="dot" data-index="2"></div>
+      </div>
+      <button class="slider-btn" id="sliderNext"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SOCIAL HUB -->
+<section id="socials">
+  <div class="container">
+    <div class="section-label reveal"><i class="fa-solid fa-signal"></i> Social Hub</div>
+    <h2 class="section-title reveal">CONNECT WITH <span>RAVIEL</span></h2>
+    <p class="section-subtitle reveal">Follow, watch, and engage with RAVIEL across all official platforms.</p>
+    <div class="socials-grid">
+      <!-- X Card -->
+      <a class="social-card x-card reveal" href="https://x.com/ifwraviel?s=20" target="_blank" rel="noopener" style="transition-delay:0.05s">
+        <div class="social-icon-wrap"><i class="fa-brands fa-x-twitter"></i></div>
+        <div class="social-platform">X (Twitter)</div>
+        <div class="social-handle">@ifwraviel</div>
+        <div class="social-desc">Over 35K followers and 202K+ posts. Follow RAVIEL for community content, giveaways, Web3 insights, and daily engagement.</div>
+        <span class="social-cta">Follow on X <i class="fa-solid fa-arrow-right social-arrow"></i></span>
+      </a>
+      <!-- Kick Card -->
+      <a class="social-card kick-card reveal" href="https://t.co/0bJ3e2eM9I" target="_blank" rel="noopener" style="transition-delay:0.1s">
+        <div class="social-icon-wrap"><i class="fa-solid fa-gamepad"></i></div>
+        <div class="social-platform">Kick</div>
+        <div class="social-handle">@ifwraviel</div>
+        <div class="social-desc">Live casino streaming on Kick. Catch RAVIEL's streams for entertainment, community interaction, and real-time gaming content.</div>
+        <span class="social-cta">Watch on Kick <i class="fa-solid fa-arrow-right social-arrow"></i></span>
+      </a>
+      <!-- Ourbit Card -->
+      <a class="social-card ourbit-card reveal" href="https://ourbit.com/register?invit=" target="_blank" rel="noopener" style="transition-delay:0.15s">
+        <div class="social-icon-wrap"><i class="fa-solid fa-coins"></i></div>
+        <div class="social-platform">Ourbit</div>
+        <div class="social-handle">Affiliated Platform</div>
+        <div class="social-desc">Join Ourbit — RAVIEL's affiliated platform for crypto opportunities, community benefits, and digital asset activities.</div>
+        <span class="social-cta">Join Ourbit <i class="fa-solid fa-arrow-right social-arrow"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal"><i class="fa-solid fa-envelope"></i> Contact</div>
+    <h2 class="section-title reveal">WORK WITH <span>RAVIEL</span></h2>
+    <p class="section-subtitle reveal">Ready to collaborate, partner, or build something together? Reach out directly.</p>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <h3>Open For Collaboration</h3>
+        <p>RAVIEL is actively available for collaborations, partnerships, and campaigns. Whether you're looking for community growth support, streaming partnerships, Web3 promotion, or social campaign amplification — let's connect and build together.</p>
+        <div class="contact-options">
+          <div class="contact-opt">
+            <div class="contact-opt-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="contact-opt-text"><h5>Community Campaigns</h5><p>Engagement drives and community activations</p></div>
+          </div>
+          <div class="contact-opt">
+            <div class="contact-opt-icon"><i class="fa-solid fa-gamepad"></i></div>
+            <div class="contact-opt-text"><h5>Streaming Partnerships</h5><p>Kick streaming collaborations and brand integrations</p></div>
+          </div>
+          <div class="contact-opt">
+            <div class="contact-opt-icon"><i class="fa-brands fa-ethereum"></i></div>
+            <div class="contact-opt-text"><h5>Web3 Promotions</h5><p>Crypto projects, token launches, Web3 ecosystems</p></div>
+          </div>
+          <div class="contact-opt">
+            <div class="contact-opt-icon"><i class="fa-solid fa-handshake"></i></div>
+            <div class="contact-opt-text"><h5>Creator Partnerships</h5><p>Cross-promotional creator collaborations</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-ctas reveal-right">
+        <a href="https://x.com/ifwraviel?s=20" target="_blank" rel="noopener" class="contact-btn-full contact-btn-primary"><i class="fa-brands fa-x-twitter"></i> Follow &amp; DM on X</a>
+        <a href="https://t.co/0bJ3e2eM9I" target="_blank" rel="noopener" class="contact-btn-full contact-btn-kick"><i class="fa-solid fa-gamepad"></i> Watch on Kick</a>
+        <a href="https://x.com/ifwraviel?s=20" target="_blank" rel="noopener" class="contact-btn-full contact-btn-outline"><i class="fa-solid fa-users"></i> Join the Community</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">RAVIEL</div>
+        <div class="footer-roles">
+          <span class="footer-role-tag">Community Builder</span>
+          <span class="footer-role-tag">Casino Streamer</span>
+          <span class="footer-role-tag">Web3 Creator</span>
+          <span class="footer-role-tag">Giveaway Host</span>
+        </div>
+        <p>Building communities, driving engagement, and creating opportunities across Web3 and the creator economy.</p>
+      </div>
+      <div class="footer-col">
+        <h5><i class="fa-solid fa-compass"></i> &nbsp;Navigate</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5><i class="fa-solid fa-link"></i> &nbsp;Socials</h5>
+        <div class="footer-social-links">
+          <a href="https://x.com/ifwraviel?s=20" target="_blank" rel="noopener" class="footer-social-link">
+            <i class="fa-brands fa-x-twitter"></i> X Profile
+          </a>
+          <a href="https://t.co/0bJ3e2eM9I" target="_blank" rel="noopener" class="footer-social-link">
+            <i class="fa-solid fa-gamepad"></i> Kick Channel
+          </a>
+          <a href="https://ourbit.com/register?invit=" target="_blank" rel="noopener" class="footer-social-link">
+            <i class="fa-solid fa-coins"></i> Ourbit
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 <span>RAVIEL</span> · @ifwraviel · All rights reserved</p>
+      <button class="back-top" id="backTop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== PARTICLE CANVAS ===== */
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  resize();
+  window.addEventListener('resize',resize);
+  function Particle(){
+    this.reset=function(){
+      this.x=Math.random()*W;
+      this.y=H+10;
+      this.size=Math.random()*2+0.5;
+      this.speed=Math.random()*0.5+0.2;
+      this.opacity=0;
+      this.maxOpacity=Math.random()*0.5+0.1;
+      this.color=Math.random()>0.6?'rgba(14,165,233,':'rgba(240,192,64,';
+      this.life=0;
+      this.maxLife=Math.random()*400+200;
+    };
+    this.reset();
+    this.y=Math.random()*H;
+    this.life=Math.random()*this.maxLife;
+  }
+  for(let i=0;i<60;i++) particles.push(new Particle());
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      p.life++;
+      p.y-=p.speed;
+      if(p.life<p.maxLife*0.1) p.opacity=p.maxOpacity*(p.life/(p.maxLife*0.1));
+      else if(p.life>p.maxLife*0.8) p.opacity=p.maxOpacity*(1-(p.life-p.maxLife*0.8)/(p.maxLife*0.2));
+      else p.opacity=p.maxOpacity;
+      if(p.life>=p.maxLife) p.reset();
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fillStyle=p.color+p.opacity+')';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ===== THEME ===== */
+(function(){
+  const saved = localStorage.getItem('raviel-theme')||'dark';
+  document.documentElement.setAttribute('data-theme',saved);
+  const btn=document.getElementById('themeToggle');
+  const icon=document.getElementById('themeIcon');
+  function updateIcon(t){icon.className=t==='dark'?'fa-solid fa-moon':'fa-solid fa-sun'}
+  updateIcon(saved);
+  btn.addEventListener('click',()=>{
+    const cur=document.documentElement.getAttribute('data-theme');
+    const next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    localStorage.setItem('raviel-theme',next);
+    updateIcon(next);
+  });
+})();
+
+/* ===== NAV SCROLL ===== */
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>40) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+/* ===== ACTIVE NAV LINKS ===== */
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.getAttribute('id');
+      navLinks.forEach(a=>{
+        a.classList.toggle('active',a.getAttribute('href')==='#'+id);
+      });
+    }
+  });
+},{threshold:0.35,rootMargin:'-80px 0px -40% 0px'});
+sections.forEach(s=>observer.observe(s));
+
+/* ===== HAMBURGER ===== */
+const ham=document.getElementById('hamburger');
+const mob=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+  document.body.style.overflow=mob.classList.contains('open')?'hidden':'';
+});
+function closeMobile(){
+  ham.classList.remove('open');
+  mob.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ===== REVEAL ON SCROLL ===== */
+const revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(el=>revealObs.observe(el));
+
+/* ===== PROFILE FLOAT — RESPONSIVE ===== */
+function positionProfile(){
+  const pf=document.getElementById('profileFloat');
+  if(!pf) return;
+  if(window.innerWidth<=768){
+    pf.style.position='relative';pf.style.right='auto';pf.style.bottom='auto';
+    pf.style.top='auto';pf.style.left='auto';pf.style.display='flex';
+    pf.style.justifyContent='center';pf.style.marginBottom='';
+    pf.style.marginTop='24px';
+  } else {
+    pf.style.position='absolute';pf.style.right='80px';pf.style.bottom='-70px';
+    pf.style.display='block';pf.style.marginTop='';
+  }
+}
+positionProfile();
+window.addEventListener('resize',positionProfile);
+
+/* ===== TESTIMONIAL SLIDER ===== */
+(function(){
+  const track=document.getElementById('testimonialTrack');
+  const dots=document.querySelectorAll('.dot');
+  let current=0;
+  const total=3;
+  let timer;
+  function go(i){
+    current=(i+total)%total;
+    track.style.transform=`translateX(-${current*100}%)`;
+    dots.forEach((d,idx)=>d.classList.toggle('active',idx===current));
+  }
+  document.getElementById('sliderPrev').addEventListener('click',()=>{clearInterval(timer);go(current-1);start()});
+  document.getElementById('sliderNext').addEventListener('click',()=>{clearInterval(timer);go(current+1);start()});
+  dots.forEach(d=>d.addEventListener('click',()=>{clearInterval(timer);go(parseInt(d.dataset.index));start()}));
+  function start(){timer=setInterval(()=>go(current+1),5000)}
+  start();
+})();
+
+/* ===== PROJECT ARROW HOVER ===== */
+document.querySelectorAll('.project-action').forEach(a=>{
+  a.addEventListener('mouseenter',()=>{const ar=a.querySelector('.project-arrow');if(ar){ar.style.transform='translateX(6px)'}});
+  a.addEventListener('mouseleave',()=>{const ar=a.querySelector('.project-arrow');if(ar){ar.style.transform=''}});
+});
+
+/* ===== SMOOTH SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
